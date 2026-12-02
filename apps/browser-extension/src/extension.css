@@ -1,0 +1,36 @@
+@import '../../../packages/css/globals.css';
+
+/* Shared shadcn variants are outside the extension workspace's scan root. */
+@source './';
+@source '../../../packages/ui/src';
+
+html,
+body,
+#root {
+  min-height: 0;
+  min-width: 0;
+  background: var(--background);
+}
+body {
+  margin: 0;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+body[data-extension-page='popup'] {
+  width: 380px;
+}
+button:not(:disabled),
+a,
+[role='checkbox']:not([data-disabled]),
+summary {
+  cursor: pointer;
+}
+button:not(:disabled) *,
+a *,
+summary * {
+  cursor: inherit;
+}
+code {
+  user-select: text;
+}

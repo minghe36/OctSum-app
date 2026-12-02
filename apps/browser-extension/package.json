@@ -1,0 +1,11 @@
+{
+  "name": "@app/browser-extension",
+  "private": true,
+  "version": "0.9.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build && node scripts/build-content.js && node scripts/manifest.js --chromium-only && node scripts/package.js",
+    "build:dev": "npm run build -- --no-sign",
+    "test:run": "node --test test/*.test.js"
+  }
+}
