@@ -1,7 +1,5 @@
 # OctSum 章鱼总结 APP
 
-[本地命令行源码与用法](./apps/cli/README.md)
-
 章鱼总结是一款开源的AI视频总结软件、AI视频笔记软件、视频下载器，支持 Windows 和 mac 开箱即用。
 
 开箱即用的批量视频下载器。
@@ -22,7 +20,7 @@
   <a href="./changelog/desktop">更新日志</a> ·
   <a href="https://www.bilibili.com/video/BV1tVWm6GEuG">视频教程</a> ·
   <a href="https://www.octsum.com/guide/">文字教程</a> ·
-  <a href="./README_en.md">English README</a>
+  <a href="./README_en.md">EN</a>
 </p>
 
 下载软件后，到[官网](https://www.octsum.com) 0 元领取下电脑端永久使用激活码，激活软件后即可全功能使用。
