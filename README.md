@@ -185,3 +185,13 @@ octsum transcript export "video.mp4" --format srt --output "captions.srt" --json
 如果助手没有识别技能，检查是否多套了一层文件夹。如果能识别技能但找不到 CLI，重启助手并检查它的 PATH。任务已提交但没有笔记时，先检查任务阶段和实际结果。选择本地转录后，完整版的在线 AI 总结仍可能产生费用。
 
 [技能包说明](./skills/octsum-skill/SKILL.md) · [反馈问题](https://github.com/minghe36/OctSum-app/issues)
+
+## Star History
+
+<a href="https://www.star-history.com/?type=date&repos=minghe36%2FOctSum-app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=minghe36/OctSum-app&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=minghe36/OctSum-app&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=minghe36/OctSum-app&type=date&legend=top-left" />
+  </picture>
+</a>
