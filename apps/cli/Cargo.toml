@@ -1,0 +1,18 @@
+[package]
+name = "octsum-cli"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "octsum"
+path = "src/main.rs"
+
+[dependencies]
+octsum-local = { path = "../desktop/src-tauri" }
+serde_json = "1"
+dirs = "7"
+tempfile = "3"
+
+[profile.dev]
+debug = 0

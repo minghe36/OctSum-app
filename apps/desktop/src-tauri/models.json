@@ -1,0 +1,32 @@
+[
+  {
+    "id": "qwen",
+    "file": "qwen3-asr-0.6b-q8_0.gguf",
+    "sha": "f547589d5ca582e093b2d3312ad9ff13b609b43d413f972c0e92b823dde70a00",
+    "size": 1006809760
+  },
+  {
+    "id": "cohere",
+    "file": "cohere-transcribe-2-q8_0.gguf",
+    "sha": "4f9e7fa9b5af1f4f993d6984f2218ffa38502a8578dc821f99aecefbea561820",
+    "size": 2313732064
+  },
+  {
+    "id": "zh",
+    "file": "wav2vec2-large-xlsr-53-chinese-zh-cn-q8_0.gguf",
+    "sha": "330d1ff9894daecbd33108303e3ecaf9ce301db7c03baa22343a46a69583a753",
+    "size": 387539936
+  },
+  {
+    "id": "en",
+    "file": "wav2vec2-xlsr-en-q8_0.gguf",
+    "sha": "ea0a37ad9d184280d07b81d252425a59071146c09c5fbce0ce06141e53fdefe6",
+    "size": 373175456
+  },
+  {
+    "id": "translate",
+    "file": "Index-Translate-2B.Q6_K.gguf",
+    "sha": "3ec6fa4e5a5efa25620f17ecfce8daec1ec8fb35a53c82b419a6707581a505b9",
+    "size": 1606323712
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "name": "octsum-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "start": "pnpm build && tauri dev --no-watch",
+    "test": "node --test test/*.test.mjs",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@radix-ui/react-scroll-area": "^1.4.3",
+    "@radix-ui/react-slot": "^1",
+    "@tauri-apps/api": "^2",
+    "class-variance-authority": "^0.7",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.91.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "zustand": "^5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "prettier": "^3",
+    "typescript": "^5",
+    "vite": "^7"
+  }
+}

@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f7fc, #15151c);
+  --panel: light-dark(white, #21212a);
+  --text: light-dark(#242339, #f2f2fc);
+  --muted: light-dark(#605f74, #bbbace);
+  --accent: light-dark(#593acf, #ae9aff);
+  --line: light-dark(#dedeea, #404053);
+  --radius-md: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 system-ui;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  max-width: 940px;
+  margin: auto;
+  padding: 28px;
+}
+header,
+nav,
+section {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+header {
+  font-size: 21px;
+  color: var(--accent);
+}
+small,
+article div {
+  color: var(--muted);
+  font-size: 14px;
+}
+h1 {
+  font-size: 26px;
+  margin: 24px 0 12px;
+}
+h2 {
+  font-size: 18px;
+  margin: 28px auto 20px 0;
+}
+textarea,
+article,
+.button {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+}
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 125px;
+  resize: vertical;
+  margin-bottom: 16px;
+}
+.button {
+  cursor: pointer;
+  padding: 9px 18px;
+  font-weight: 600;
+}
+.primary {
+  background: var(--accent);
+  color: var(--panel);
+  border-color: var(--accent);
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.button:hover:enabled,
+textarea:focus {
+  border-color: var(--accent);
+}
+.small {
+  font-size: 13px;
+  padding: 4px 10px;
+}
+article {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+article section {
+  margin-bottom: 8px;
+}
+article small {
+  margin-inline-end: auto;
+  color: var(--accent);
+}
+p {
+  white-space: pre-wrap;
+  margin-bottom: 0;
+  line-height: 1.9;
+}
+details {
+  margin-block: 16px;
+  background: var(--panel);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+}
+summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+details section {
+  margin-top: 12px;
+}
+details small {
+  margin-inline-end: auto;
+}
+article nav {
+  margin-top: 12px;
+}

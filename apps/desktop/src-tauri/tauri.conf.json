@@ -1,0 +1,39 @@
+{
+  "productName": "OctSum Local",
+  "identifier": "org.octsum.local",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "OctSum Local",
+        "width": 1420,
+        "height": 880,
+        "minWidth": 540,
+        "minHeight": 520
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; media-src 'self' asset: http://asset.localhost https://asset.localhost blob:; img-src 'self' data: blob:",
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "externalBin": [
+      "binaries/octopus-engine"
+    ],
+    "resources": [
+      "binaries/*.txt"
+    ],
+    "active": false,
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico"
+    ]
+  }
+}

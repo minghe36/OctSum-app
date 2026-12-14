@@ -1,12 +1,16 @@
 # OctSum 章鱼总结 APP
 
-章鱼总结是一款AI视频总结、AI视频笔记软件，电脑端软件免费使用，支持 Windows 和 mac 开箱即用。
+[本地命令行源码与用法](./apps/cli/README.md)
+
+章鱼总结是一款开源的AI视频总结软件、AI视频笔记软件、视频下载器，支持 Windows 和 mac 开箱即用。
+
+开箱即用的批量视频下载器。
 
 一键下载与总结B站视频，总结youtube视频，批量总结收藏夹视频。
 
 使用超省钱 / 总结很到位 / 多端随时看 / 快搜快查视频知识库。
 
-带有历时 1 年深度优化的本地模型执行引擎。
+带有历时 1 年深度优化的本地模型执行引擎，只使用当前最先进的开源模型，准确率高、词语级对齐、执行速度快、稳定性好，区别于其他 whisper 套壳软件。
 
 粘贴 B 站或 YouTube 视频链接，或导入本地音视频，就能把内容转成逐字稿，再生成带时间戳的总结、脑图等。
 
@@ -17,7 +21,8 @@
   <a href="https://github.com/minghe36/OctSum-app/releases/latest">下载安装包</a> ·
   <a href="./changelog/desktop">更新日志</a> ·
   <a href="https://www.bilibili.com/video/BV1tVWm6GEuG">视频教程</a> ·
-  <a href="https://www.octsum.com/guide/">文字教程</a>
+  <a href="https://www.octsum.com/guide/">文字教程</a> ·
+  <a href="./README_en.md">English README</a>
 </p>
 
 下载软件后，到[官网](https://www.octsum.com) 0 元领取下电脑端永久使用激活码，激活软件后即可全功能使用。
@@ -100,8 +105,85 @@ Windows 带有 CUDA 显卡加速引擎，MAC Metal+并发优化，不是简单�
 
 ## 浏览器扩展、CLI 与 Skill
 
-在 Chrome 或 Edge 中，可以通过浏览器扩展把当前视频交给桌面应用处理。
+下面的操作适用于 **[桌面完整版](https://github.com/minghe36/OctSum-app/releases/latest)**。第一次使用，请先启动应用，创建或打开一个项目空间，确认能在应用内下载视频。使用本仓库的 **[精简版源码](./apps/desktop/README.md)** 时，直接在窗口粘贴链接即可，无需安装以下组件。
 
-需要批量或脚本操作时，可以在应用设置中安装 `octsum` CLI，通过命令行提交下载、转录和总结任务，或读取已有结果。
+| 想做什么 | 从哪里开始 |
+| --- | --- |
+| 浏览视频时直接下载或总结 | [安装浏览器扩展](#安装浏览器扩展) |
+| 批量处理链接或导出结果 | [使用命令行](#使用命令行) |
+| 让 AI 助手查找、整理视频笔记 | [配置技能包](#配置技能包) |
 
-支持 Skill 的 AI 助手也可以通过 CLI 调用这些能力。[OctSum Skill 使用说明](./skills/octsum-skill/SKILL.md)
+### 安装浏览器扩展
+
+1. 在章鱼总结中打开 **设置 → 浏览器扩展 → 下载浏览器插件**。如果拿到的是 ZIP，先解压到长期保留的目录。
+2. 在 Chrome 打开 `chrome://extensions`，在 Edge 打开 `edge://extensions`。开启「开发者模式」，选择「加载已解压的扩展程序」，选中直接包含 `manifest.json` 的文件夹。
+3. 回到桌面应用，点击 **打开指南 → 启用浏览器连接**。在浏览器工具栏打开扩展，点击「重新检测」确认已连接。
+4. 打开 B 站或 YouTube 视频，点击扩展图标，在「保存到」选择项目空间。首次使用建议先下载一个视频。需要笔记时再选择转录和总结，确认转录方式与费用后提交。
+5. 在扩展的最近任务或桌面应用的「任务队列」查看进度。完成后点击「在客户端打开」，核对视频和结果。
+
+**需要 YouTube 登录时**，先在普通浏览器窗口登录 YouTube 并打开视频。在扩展里点击「连接 YouTube 到应用」，确认授权。回到 **设置 → 视频下载 → 登录 Cookie** 选择同一浏览器，再重试原任务。登录失效后重新同步。请勿把 Cookie 发到聊天或公开 Issue。
+
+**扩展一直未连接时**，确认桌面应用已启动、扩展目录没有被移动，再重新启用浏览器连接。已安装 CLI 的用户也可运行 `octsum browser install`。如果「保存到」为空，先创建项目空间并刷新扩展。
+
+### 使用命令行
+
+在 **设置 → 命令行工具与 skill → 命令行工具** 中安装 CLI。重新打开终端，依次检查版本、运行环境和项目空间。
+
+```sh
+octsum -v
+octsum doctor --json
+octsum workspace list --json
+```
+
+找不到命令时，先用设置中显示的安装路径验证。macOS 可执行 `"$HOME/.local/bin/octsum" -v`，Windows PowerShell 可执行 `& "$HOME/.local/bin/octsum.cmd" -v`。如果仍然失败，在设置里重新安装并重启终端或 AI 助手。
+
+**先预览，再提交。** 将下面的视频地址换成你有权下载的视频。若有多个空间，请在命令中追加 `--workspace "项目空间的绝对路径"`，后续查询沿用同一空间。
+
+```sh
+octsum submit "https://www.bilibili.com/video/BV13eH46nEuC/" --action download --dry-run --json
+octsum submit "https://www.bilibili.com/video/BV13eH46nEuC/" --action download --json
+```
+
+第一条只检查参数，第二条创建任务。批量处理时，每个链接提交一次，保存返回的任务 ID。将下方的 `TASK_ID` 换成实际 ID。
+
+```sh
+octsum task wait TASK_ID --timeout 30 --json
+octsum task result TASK_ID --json
+octsum open --task TASK_ID --json
+```
+
+等待超时后继续查询原任务，避免重复提交。只下载视频不会生成文稿或总结。
+
+**需要自动转录和总结时**，下面的示例会使用远程转录和 AI 总结。先执行带 `--dry-run` 的预览，确认空间、模型和费用后才去掉 `--dry-run`。如已下载视频，亦可在桌面应用内打开已有文件并选择「总结」。
+
+```sh
+octsum submit "https://www.bilibili.com/video/BV13eH46nEuC/" --action summarize --transcription remote --allow-paid --dry-run --json
+```
+
+**读取和导出**。将 `video.mp4` 替换为任务结果中的媒体相对路径。导出时指定一个尚不存在的文件名。
+
+```sh
+octsum transcript show "video.mp4" --offset 0 --limit 100 --json
+octsum summary show "video.mp4" --json
+octsum summary export "video.mp4" --format md --output "notes.md" --json
+octsum transcript export "video.mp4" --format srt --output "captions.srt" --json
+```
+
+更多参数见 [CLI 命令与返回值](./skills/octsum-skill/references/cli-contract.md)。可用 `octsum --help` 核对当前版本支持的操作。
+
+### 配置技能包
+
+1. 先按上节安装 CLI，确认 AI 助手所在的终端能运行 `octsum doctor --json`。只用技能包处理已有文稿时，无需安装浏览器扩展。
+2. 在 **设置 → 命令行工具与 skill → AI 技能包** 复制目录路径，或使用仓库中的 [octsum-skill](./skills/octsum-skill)。保留整个目录，包括 `SKILL.md` 和 `references/`。
+3. 在助手的技能管理界面导入该目录。使用 Codex 时，也可以把目录复制到 `~/.agents/skills/octsum-skill/`，确保下一层直接包含 `SKILL.md`。重新启动助手并新建会话。
+4. 先用只读任务验证连接，再尝试下载。将示例中的项目空间、文件名或链接换成你自己的。
+
+> 使用 octsum-skill，列出我的项目空间，读取「课程」空间中「第一课.mp4」已有的总结，整理成三条复习笔记。如果没有总结就告诉我，不要创建任务。
+
+> 使用 octsum-skill，把以下三个视频下载到「课程」空间。只下载，不转录、不总结。完成后列出每个任务的状态和保存路径。
+
+> 用 octsum-skill 总结这段视频，先展示处理方案和可能产生的费用，等我确认再执行。完成后导出 Markdown 笔记和 SRT 字幕。
+
+如果助手没有识别技能，检查是否多套了一层文件夹。如果能识别技能但找不到 CLI，重启助手并检查它的 PATH。任务已提交但没有笔记时，先检查任务阶段和实际结果。选择本地转录后，完整版的在线 AI 总结仍可能产生费用。
+
+[技能包说明](./skills/octsum-skill/SKILL.md) · [反馈问题](https://github.com/minghe36/OctSum-app/issues)
